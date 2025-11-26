@@ -1,0 +1,393 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 100%);
+  color: #e5e7eb;
+}
+
+.app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top, #020617 0, #020617 40%, #000 100%);
+}
+
+.app-header {
+  padding: 12px 16px 4px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #38bdf8, #4f46e5);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.9);
+}
+
+.logo-title {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+}
+
+.logo-subtitle {
+  display: block;
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.app-main {
+  flex: 1;
+  padding: 4px 12px 70px; /* espaço pro bottom nav */
+  overflow-y: auto;
+}
+
+.card {
+  background: radial-gradient(circle at top, rgba(79, 70, 229, 0.25), transparent 60%), #020617;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 16px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  margin: 10px 0 4px;
+  font-size: 1.25rem;
+}
+
+.muted {
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.hint {
+  font-size: 0.75rem;
+  margin-top: 6px;
+}
+
+.error {
+  color: #fca5a5;
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  font-size: 0.75rem;
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+.pill.online .pill-dot {
+  background: #22c55e;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: #e5e7eb;
+  margin-bottom: 6px;
+}
+
+.grid {
+  display: grid;
+}
+
+.stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.label {
+  font-size: 0.7rem;
+}
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions.vertical {
+  flex-direction: column;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #38bdf8);
+  color: #f9fafb;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  opacity: 0.96;
+}
+
+.btn-secondary {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: #e5e7eb;
+}
+
+.list {
+  padding-left: 16px;
+  margin: 8px 0;
+}
+
+.list li {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+/* Forms */
+
+.form-grid.single {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  margin-bottom: 3px;
+  color: #d1d5db;
+}
+
+.input,
+textarea,
+select {
+  width: 100%;
+  background: #020617;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  padding: 8px 10px;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+}
+
+.input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* Study */
+
+.study-footer {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.checkbox input {
+  accent-color: #4f46e5;
+}
+
+/* Chat */
+
+.full-height {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 160px);
+}
+
+.chat-container {
+  flex: 1;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+  margin: 10px 0;
+}
+
+.chat-bubble {
+  max-width: 90%;
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.chat-bubble.ai {
+  background: #020617;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  align-self: flex-start;
+}
+
+.chat-bubble.user {
+  background: #1f2937;
+  align-self: flex-end;
+}
+
+.chat-author {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  margin-bottom: 2px;
+}
+
+.chat-text {
+  white-space: pre-wrap;
+}
+
+.chat-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Screens */
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Bottom nav */
+
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 8px;
+  width: 100%;
+  max-width: 480px;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.96);
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.bottom-nav.hidden {
+  display: none;
+}
+
+.bottom-nav-btn {
+  flex: 1;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 0.7rem;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-nav-btn .icon {
+  font-size: 1rem;
+}
+
+.bottom-nav-btn.active {
+  background: linear-gradient(135deg, #4f46e5, #38bdf8);
+  color: #f9fafb;
+}
+
+/* Utility */
+
+.hidden {
+  display: none !important;
+}
+
+@media (min-width: 481px) {
+  .bottom-nav {
+    bottom: 12px;
+  }
+}
+.listen-btn {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.listen-btn:hover {
+  background: rgba(30, 64, 175, 0.9);
+}

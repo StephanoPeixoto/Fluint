@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>FLUINT · Idiomas com IA (Mobile Web)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top bar -->
+    <header class="app-header">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-text">
+          <span class="logo-title">FLUINT</span>
+          <span class="logo-subtitle">Idiomas com IA</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- ONBOARDING 1: BEM-VINDO -->
+      <section id="screen-onboarding-welcome" class="screen active">
+        <div class="card hero">
+          <span class="pill online"><span class="pill-dot"></span> Bem-vindo ao FLUINT</span>
+          <h1>Seu app de idiomas com IA no bolso</h1>
+          <p class="muted">
+            Em menos de 1 minuto montamos um plano de estudo rápido, simples e inteligente para você.
+          </p>
+          <ul class="list">
+            <li>📚 Aulas personalizadas para o seu objetivo</li>
+            <li>💬 Conversa em tempo real com IA</li>
+            <li>🎯 Metas diárias e progresso visível</li>
+          </ul>
+          <div class="actions">
+            <button id="start-onboarding-btn" class="btn-primary btn-full">Começar agora</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONBOARDING 2: FORMULÁRIO -->
+      <section id="screen-onboarding-form" class="screen">
+        <div class="card">
+          <span class="badge">Passo 1 de 2</span>
+          <h2>Vamos personalizar seu FLUINT</h2>
+          <p class="muted">
+            Isso ajuda a IA a montar um plano perfeito para a sua rotina e seus objetivos.
+          </p>
+
+          <div class="form-grid single">
+            <div class="form-group">
+              <label for="onb-name">Seu nome</label>
+              <input id="onb-name" class="input" type="text" placeholder="Ex.: Stephano" />
+            </div>
+            <div class="form-group">
+              <label for="onb-phone">WhatsApp / Telefone</label>
+              <input id="onb-phone" class="input" type="tel" placeholder="Ex.: (48) 99999-9999" />
+            </div>
+            <div class="form-group">
+              <label for="onb-age">Idade</label>
+              <input id="onb-age" class="input" type="number" min="8" max="120" placeholder="Ex.: 28" />
+            </div>
+            <div class="form-group">
+              <label for="onb-language">Língua que deseja aprender</label>
+              <select id="onb-language" class="input">
+                <option value="Inglês" selected>Inglês</option>
+                <option value="Espanhol">Espanhol</option>
+                <option value="Francês">Francês</option>
+                <option value="Italiano">Italiano</option>
+                <option value="Alemão">Alemão</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="onb-purpose">Principal finalidade</label>
+              <select id="onb-purpose" class="input">
+                <option value="trabalho">Trabalho</option>
+                <option value="viagem" selected>Viagem</option>
+                <option value="desenvolvimento pessoal">Desenvolvimento pessoal</option>
+                <option value="estudo">Estudo</option>
+                <option value="negócios">Negócios</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="onb-daily-minutes">Minutos por dia</label>
+              <input id="onb-daily-minutes" class="input" type="number" min="5" max="180" value="15" />
+            </div>
+          </div>
+
+          <p class="muted hint">
+            Você poderá ajustar isso depois em Perfil.
+          </p>
+
+          <div class="actions vertical">
+            <button id="finish-onboarding-btn" class="btn-primary btn-full">Continuar para o app</button>
+          </div>
+          <p class="muted error" id="onboarding-error"></p>
+        </div>
+      </section>
+
+      <!-- HOME -->
+      <section id="screen-home" class="screen">
+        <div class="card hero">
+          <span class="pill online"><span class="pill-dot"></span> Plano inteligente ativo</span>
+          <h1>Olá, <span id="user-name-display">Chefe</span> 👋</h1>
+          <p class="muted">
+            Hoje vamos focar em <strong><span id="target-language-display">Inglês</span></strong> por
+            <strong><span id="daily-minutes-display">15</span> min</strong>.
+          </p>
+
+          <div class="grid stats">
+            <div>
+              <p class="muted label">Nível (simulado)</p>
+              <p id="level-display"><strong>A2 · Básico</strong></p>
+            </div>
+            <div>
+              <p class="muted label">Streak</p>
+              <p><strong><span id="streak-display">0</span> dias 🔥</strong></p>
+            </div>
+            <div>
+              <p class="muted label">Objetivo</p>
+              <p><strong><span id="goal-display">viagem</span></strong></p>
+            </div>
+          </div>
+
+          <div class="actions vertical">
+            <button class="btn-primary btn-full" data-screen-jump="study">Começar lição de hoje</button>
+            <button class="btn-secondary btn-full" data-screen-jump="chat">
+              Praticar conversa com IA
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY -->
+      <section id="screen-study" class="screen">
+        <div class="card">
+          <span class="badge">Lição do dia</span>
+          <h2>Vocabulário de hoje</h2>
+          <p class="muted">Leia e repita em voz alta.</p>
+          <ul id="vocab-list" class="list"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Frases práticas</h2>
+          <p class="muted">Use essas frases na conversação com a IA.</p>
+          <ul id="phrase-list" class="list"></ul>
+        </div>
+
+        <div class="study-footer">
+          <label class="checkbox">
+            <input type="checkbox" id="lesson-done-checkbox" />
+            <span>Concluí a lição de hoje</span>
+          </label>
+          <button class="btn-primary btn-full" data-screen-jump="chat">Ir para conversação</button>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section id="screen-chat" class="screen">
+        <div class="card full-height">
+          <span class="badge">Conversação com IA</span>
+          <h2>Pratique escrevendo em inglês</h2>
+          <p class="muted">
+            Aqui você pratica com uma IA de verdade (via backend) ou com a IA simulada do protótipo,
+            dependendo da configuração.
+          </p>
+
+          <div id="chat-container" class="chat-container">
+            <div class="chat-bubble ai">
+              <div class="chat-author">FLUINT · IA</div>
+              <div class="chat-text">
+                Oi! 👋 I'm your AI English teacher. Vamos começar a nossa aula de conversation, Are you ready?
+  
+              </div>
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <textarea
+              id="chat-input"
+              class="input"
+              placeholder="Escreva em inglês aqui. Ex.: I want to learn English because..."
+            ></textarea>
+            <div class="chat-actions">
+              <button class="btn-primary btn-full" type="submit">Enviar</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="screen-profile" class="screen">
+        <div class="card">
+          <span class="badge">Seu perfil</span>
+          <h2>Ajustar configurações</h2>
+
+          <div class="form-grid single">
+            <div class="form-group">
+              <label for="user-name-input">Nome</label>
+              <input id="user-name-input" class="input" type="text" placeholder="Como quer ser chamado?" />
+            </div>
+            <div class="form-group">
+              <label for="phone-input">WhatsApp / Telefone</label>
+              <input id="phone-input" class="input" type="tel" placeholder="(48) 99999-9999" />
+            </div>
+            <div class="form-group">
+              <label for="age-input">Idade</label>
+              <input id="age-input" class="input" type="number" min="8" max="120" />
+            </div>
+            <div class="form-group">
+              <label for="target-language-select">Idioma de estudo</label>
+              <select id="target-language-select" class="input">
+                <option value="Inglês">Inglês</option>
+                <option value="Espanhol">Espanhol</option>
+                <option value="Francês">Francês</option>
+                <option value="Italiano">Italiano</option>
+                <option value="Alemão">Alemão</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="goal-select">Objetivo</label>
+              <select id="goal-select" class="input">
+                <option value="trabalho">Trabalho</option>
+                <option value="viagem">Viagem</option>
+                <option value="desenvolvimento pessoal">Desenvolvimento pessoal</option>
+                <option value="estudo">Estudo</option>
+                <option value="negócios">Negócios</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="daily-minutes-input">Minutos por dia</label>
+              <input id="daily-minutes-input" class="input" type="number" min="5" max="120" value="15" />
+            </div>
+          </div>
+
+          <button id="save-profile-btn" class="btn-primary btn-full">Salvar</button>
+          <p class="muted hint" id="save-profile-status"></p>
+        </div>
+
+        <div class="card">
+          <span class="badge">Seu progresso</span>
+          <h2>Resumo</h2>
+          <ul class="list">
+            <li>Streak atual: <strong><span id="profile-streak">0</span> dias</strong></li>
+            <li>Lições concluídas: <strong><span id="lessons-completed">0</span></strong></li>
+          </ul>
+          <button id="reset-progress-btn" class="btn-secondary btn-full">Zerar progresso</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom nav (tipo app mobile) -->
+    <nav class="bottom-nav hidden">
+      <button class="bottom-nav-btn active" data-screen="home">
+        <span class="icon">🏠</span>
+        <span class="label">Início</span>
+      </button>
+      <button class="bottom-nav-btn" data-screen="study">
+        <span class="icon">📚</span>
+        <span class="label">Estudo</span>
+      </button>
+      <button class="bottom-nav-btn" data-screen="chat">
+        <span class="icon">💬</span>
+        <span class="label">Conversar</span>
+      </button>
+      <button class="bottom-nav-btn" data-screen="profile">
+        <span class="icon">👤</span>
+        <span class="label">Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
